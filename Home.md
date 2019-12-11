@@ -13,7 +13,7 @@ if(coll.Load(q))
 }
 ```
 
-## Additional New Way
+## More fluent way
 
 ```csharp
 EmployeesCollection coll = new EmployeesQuery("e", out var q)
@@ -26,5 +26,14 @@ if(coll.Count > 0)
 }
 ```
 
+## With C# v6.0 "using static" directive (don't have to use new keyword)
+
+```csharp
+using static BusinessObjects.EmployeesQuery2;
+
+EmployeesCollection coll = EmployeesQuery("e", out var q)
+    .Select(q.EmployeeID, q.LastName).OrderBy(q.LastName.Descending).es.Top(20)
+    .LoadCollection();
+```
 
 
