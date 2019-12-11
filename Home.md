@@ -1,4 +1,4 @@
-Syntax enhancement proposal.
+I am proposing making EntitySpaces a much more fluent API. See what you think about this ...
 
 ## Current Way
 
