@@ -26,12 +26,12 @@ if(coll.Count > 0)
 }
 ```
 
-## With C# v6.0 "using static" directive (don't have to use new keyword)
+## With C# v6.0 "using static" directive 
 
 ```csharp
 using static BusinessObjects.EmployeesQuery2;
 
-EmployeesCollection coll = EmployeesQuery("e", out var q)
+EmployeesCollection coll = EmployeesQuery("e", out var q) // no need to use 'new'
     .Select(q.EmployeeID, q.LastName).OrderBy(q.LastName.Descending).es.Top(20)
     .LoadCollection();
 ```
