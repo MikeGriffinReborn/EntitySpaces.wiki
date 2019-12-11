@@ -18,7 +18,7 @@ if(coll.Load(q))
 ```csharp
 EmployeesCollection coll = new EmployeesQuery("e", out var q)
     .Select(q.EmployeeID, q.LastName).OrderBy(q.LastName.Descending).es.Top(20)
-    .Load();
+    .LoadCollection();
 
 if(coll.Count > 0)
 {
