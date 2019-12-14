@@ -1,39 +1,18 @@
-I am proposing making EntitySpaces a much more fluent API. See what you think about this ...
+I am making EntitySpaces a much more fluent API. See what you think about this. These changes are coming on the next check-in 
 
-## Current Way
+## Easy way to load an Entity
 
 ```csharp
-EmployeesQuery q = new EmployeesQuery("e");
-q.Select(q.EmployeeID, q.LastName).OrderBy(q.LastName.Descending).es.Top(20);
-
-EmployeesCollection coll = new EmployeesCollection();
-if(coll.Load(q))
-{
-    // Then it was loaded
-}
+Employees emp = new EmployeesQuery("e", out var q)
+    .Select(q.EmployeeID, q.FirstName, q.LastName)
+    .Where(q.EmployeeID == 5)
+    .ToEntity<Employees>();
 ```
 
-## More fluent way
+## Easy way to load a collection
 
 ```csharp
 EmployeesCollection coll = new EmployeesQuery("e", out var q)
-    .Select(q.EmployeeID, q.LastName).OrderBy(q.LastName.Descending).es.Top(20)
-    .LoadCollection();
-
-if(coll.Count > 0)
-{
-    // Then it was loaded
-}
+    .Select(q.EmployeeID, q.FirstName, q.LastName)
+    .ToCollection<EmployeesCollection>();
 ```
-
-## With C# v6.0 "using static" directive 
-
-```csharp
-using static BusinessObjects.EmployeesQuery2;
-
-EmployeesCollection coll = EmployeesQuery("e", out var q) // no need to use 'new'
-    .Select(q.EmployeeID, q.LastName).OrderBy(q.LastName.Descending).es.Top(20)
-    .LoadCollection();
-```
-
-
