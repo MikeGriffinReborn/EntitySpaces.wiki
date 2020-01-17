@@ -1,6 +1,6 @@
 These changes are about a week away, going to be extremely powerful. This is actual working code ...
 
-## Over methods coming 
+## "Over" methods are coming ....
 
 ```csharp
 OrdersCollection coll = new OrdersQuery("q", out var q)
