@@ -3,8 +3,8 @@ These changes are about a week away, going to be extremely powerful. This is act
 ## Over methods coming 
 
 ```csharp
-OrdersQuery q = new OrdersQuery("q");
-q.Select
+OrdersCollection coll = new OrdersQuery("q", out var q)
+.Select
 (
     q.Over.RowNumber().OrderBy(q.EmployeeID.Descending).As("RNUM1"),
     q.Over.RowNumber().PartitionBy(q.Freight.Sum() * 10).OrderBy(q.EmployeeID.Descending).As("RNUM2"),
@@ -12,15 +12,9 @@ q.Select
     q.Over.DenseRank().OrderBy(q.EmployeeID.Descending).As("RNUM4"),
     q.Over.Ntile(4).OrderBy(q.EmployeeID.Descending).As("RNUM5"),
     q.Over.Sum(q.Freight).PartitionBy(q.EmployeeID).OrderBy(q.EmployeeID.Descending).As("RNUM6")
-);
-q.GroupBy(q.EmployeeID, q.Freight);
-
-OrdersCollection coll = new OrdersCollection();
-if (coll.Load(q))
-{
-
-
-}
+)
+.GroupBy(q.EmployeeID, q.Freight)
+.ToCollection<OrdersCollection>();
 ```
 
 ## SQL Generated
