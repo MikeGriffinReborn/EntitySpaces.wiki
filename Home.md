@@ -31,7 +31,7 @@ FROM [Orders] q
 GROUP BY q.[EmployeeID], q.[Freight] 
 ```
 # Actual Query
-This is an actual query, notice the "out var" usage on the calls to alias and then how they are later used.
+This is an actual query, notice the "out" parameter usage on the calls to alias and then how they are later used.
 
 ```csharp
 esQueryItem orderTotal = null;
