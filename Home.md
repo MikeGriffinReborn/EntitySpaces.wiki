@@ -1,6 +1,6 @@
 These changes are about a week away, going to be extremely powerful. This is actual working code ...
 
-## "Over" methods are coming ....
+## "Over" methods are coming !!!
 
 ```csharp
 OrdersCollection coll = new OrdersQuery("q", out var q)
@@ -29,4 +29,54 @@ SELECT
     SUM (q.[Freight]) OVER(PARTITION BY q.[EmployeeID] ORDER BY q.[EmployeeID] DESC) AS RNUM6 
 FROM [Orders] q 
 GROUP BY q.[EmployeeID], q.[Freight] 
+```
+
+This is an actual query, notice the "out var" usage on the calls to alias and then how they are later used.
+
+```csharp
+esQueryItem orderTotal = null;
+esQueryItem rowNumber = null;
+
+OrdersCollection coll = new OrdersQuery("o", out var o)
+    .From<OrderDetailsQuery>(out var od, () =>
+    {
+        // Nested Query
+        return new OrderDetailsQuery("od", out var subQuery)
+        .Select
+        (
+            subQuery.OrderID,
+            (subQuery.UnitPrice * subQuery.Quantity).Sum().As("OrderTotal", out orderTotal),
+            subQuery.Over.RowNumber().OrderBy(subQuery.OrderID.Descending).As("RowNumber", out rowNumber)
+        )
+        .GroupBy(subQuery.OrderID);
+    }).As("sub")
+    .InnerJoin(o).On(o.OrderID == od.OrderID)
+    .Select(o.CustomerID, o.OrderDate, orderTotal, rowNumber)
+    .Where(orderTotal > 42 && rowNumber > 500)
+    .ToCollection<OrdersCollection>();
+
+if (coll.Count > 0)
+{
+    // Then we loaded at least one record
+}
+```
+
+The SQL Generated
+
+```sql
+SELECT o.[customerid], 
+       o.[orderdate], 
+       sub.[ordertotal] AS 'OrderTotal', 
+       sub.[rownumber]  AS 'RowNumber' 
+FROM   
+(
+	SELECT 
+        od.[orderid], 
+        Sum(od.[unitprice] * od.[quantity]) AS 'OrderTotal', 
+        Row_number() OVER(ORDER BY od.[orderid] DESC) AS RowNumber 
+        FROM   [order details] od 
+        GROUP  BY od.[orderid]
+) AS sub 
+INNER JOIN [orders] o  ON o.[orderid] = sub.[orderid] 
+WHERE ( sub.[ordertotal] > @Expr1 AND sub.[rownumber] > @Expr2) 
 ```
