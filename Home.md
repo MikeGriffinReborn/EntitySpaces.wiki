@@ -1,6 +1,6 @@
 These changes are about a week away, going to be extremely powerful. This is actual working code ...
 
-## "Over" methods are coming !!!
+# "Over" methods are coming !!!
 
 ```csharp
 OrdersCollection coll = new OrdersQuery("q", out var q)
@@ -30,7 +30,7 @@ SELECT
 FROM [Orders] q 
 GROUP BY q.[EmployeeID], q.[Freight] 
 ```
-
+# Actual Query
 This is an actual query, notice the "out var" usage on the calls to alias and then how they are later used.
 
 ```csharp
